@@ -1,0 +1,376 @@
+<!-- Clean Top Navigation Bar -->
+<header class="top-navbar">
+  <div class="container nav-inner">
+    <a href="#top" class="brand">
+      <span class="monogram">PM</span>
+      <span class="brand-name">{{ data.profile.name }}</span>
+    </a>
+
+    <nav class="nav-links" [class.open]="mobileMenuOpen()" aria-label="Primary navigation">
+      <a href="#about" (click)="closeMobileMenu()">About</a>
+      <a href="#operations" (click)="closeMobileMenu()">Projects</a>
+      <a href="#arsenal" (click)="closeMobileMenu()">Capabilities</a>
+      <a href="#dossier" (click)="closeMobileMenu()">Certs &amp; Education</a>
+      <a href="#contact" (click)="closeMobileMenu()">Contact</a>
+      <button type="button" class="nav-shell-btn" (click)="focusTerminal(); closeMobileMenu()">
+        &gt;_ Terminal <kbd>/</kbd>
+      </button>
+    </nav>
+
+    <button
+      type="button"
+      class="menu-toggle"
+      (click)="toggleMobileMenu()"
+      aria-label="Toggle navigation menu"
+    >
+      {{ mobileMenuOpen() ? '✕' : '☰' }}
+    </button>
+  </div>
+</header>
+
+<main id="top" class="page-main">
+  <!-- First Page: Name, Role & Interactive Terminal -->
+  <section class="hero-section">
+    <div class="container">
+      <div class="hero-badge">
+        <span class="status-dot"></span>
+        <span>{{ data.profile.availability }}</span>
+      </div>
+
+      <h1 class="hero-name">{{ data.profile.name }}</h1>
+      <p class="hero-role">
+        Final-Year B.Tech CSE Student · <em>Cybersecurity</em>
+      </p>
+
+      <div class="role-ticker">
+        <span class="ticker-label">FOCUS //</span>
+        <span class="ticker-val">{{ activeRole() }}</span>
+      </div>
+
+      <div class="hero-actions">
+        <a href="#operations" class="btn-ink">View Projects →</a>
+        <a href="#about" class="btn-outline">About Me</a>
+        <div class="hero-socials">
+          <a [href]="data.profile.socials.github" target="_blank" rel="noopener">GitHub ↗</a>
+          <a [href]="data.profile.socials.linkedin" target="_blank" rel="noopener">LinkedIn ↗</a>
+          <a [href]="data.profile.socials.tryhackme" target="_blank" rel="noopener">TryHackMe ↗</a>
+        </div>
+      </div>
+
+      <!-- Interactive Terminal Console (Unchanged Component) -->
+      <div id="terminal-dock" class="terminal-dock">
+        <div class="dock-caption">
+          <span>INTERACTIVE RECON CONSOLE</span>
+          <span>Try <code>scan</code>, <code>whoami</code>, <code>open 1</code>, or press <kbd>/</kbd></span>
+        </div>
+        <app-terminal-widget
+          (navigateSection)="scrollToSection($event)"
+          (openProjectModal)="openProject($event)"
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- After Scrolling: About Section & Key Metrics -->
+  <section id="about" class="editorial-section">
+    <div class="container">
+      <div class="sec-head">
+        <span class="sec-num">01</span>
+        <div>
+          <span class="sec-kicker">ABOUT</span>
+          <h2>About {{ data.profile.name }}</h2>
+        </div>
+      </div>
+
+      <div class="summary-card">
+        <p class="summary-lead">{{ data.profile.tagline }}</p>
+        <p class="summary-body">{{ data.profile.bio }}</p>
+
+        <div class="summary-meta">
+          <span class="meta-pill">📍 {{ data.profile.location }}</span>
+          <button type="button" class="copy-chip" (click)="copyEmail()">
+            ✉ {{ emailCopied() ? 'Email copied ✓' : data.profile.email }}
+          </button>
+          <span class="meta-pill">🎯 Target: SOC · NOC · IAM · Cloud Security</span>
+        </div>
+      </div>
+
+      <div class="metric-strip">
+        @for (stat of data.stats; track stat.label) {
+          <div class="metric-cell">
+            <span class="metric-num">{{ stat.value }}</span>
+            <span class="metric-title">{{ stat.label }}</span>
+            <span class="metric-sub">{{ stat.detail }}</span>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- 02. Projects & Security Labs (Proof of Work First) -->
+  <section id="operations" class="editorial-section">
+    <div class="container">
+      <div class="sec-head sec-head-between">
+        <div class="sec-head-left">
+          <span class="sec-num">02</span>
+          <div>
+            <span class="sec-kicker">PROOF OF WORK ({{ filteredProjects().length }})</span>
+            <h2>Projects &amp; Security Labs</h2>
+          </div>
+        </div>
+
+        <div class="filter-pills" role="tablist" aria-label="Filter projects">
+          @for (cat of categories; track cat) {
+            <button
+              type="button"
+              class="pill-btn"
+              [class.active]="selectedCategory() === cat"
+              (click)="setCategory(cat)"
+            >
+              {{ cat }}
+            </button>
+          }
+        </div>
+      </div>
+
+      <div class="spotlight-layout">
+        <div class="project-index">
+          @for (proj of filteredProjects(); track proj.id; let i = $index) {
+            <button
+              type="button"
+              class="index-item"
+              [class.active]="spotlightProject().id === proj.id"
+              (click)="selectSpotlight(proj.id)"
+            >
+              <span class="idx-num">0{{ i + 1 }}</span>
+              <div class="idx-info">
+                <strong>{{ proj.title }}</strong>
+                <span>{{ proj.category }} · {{ proj.year }}</span>
+              </div>
+              <span class="idx-arrow">→</span>
+            </button>
+          }
+        </div>
+
+        @if (spotlightProject(); as proj) {
+          <article class="spotlight-card">
+            <div class="spot-top">
+              <div class="spot-badges">
+                <span class="spot-badge">{{ proj.severityBadge }}</span>
+                <span class="spot-scope">{{ proj.scope }}</span>
+              </div>
+              <span class="spot-year">{{ proj.year }}</span>
+            </div>
+
+            <h3>{{ proj.title }}</h3>
+            <p class="spot-summary">{{ proj.summary }}</p>
+
+            <div class="spot-impact">
+              <span class="impact-label">KEY OUTCOME</span>
+              <p>{{ proj.impact }}</p>
+            </div>
+
+            <div class="spot-lists">
+              <div>
+                <h4>Implementation</h4>
+                <ul>
+                  @for (step of proj.methodology; track step) {
+                    <li>{{ step }}</li>
+                  }
+                </ul>
+              </div>
+              <div>
+                <h4>Validation &amp; Results</h4>
+                <ul>
+                  @for (finding of proj.findings; track finding) {
+                    <li>{{ finding }}</li>
+                  }
+                </ul>
+              </div>
+            </div>
+
+            <div class="spot-footer">
+              <div class="spot-stack">
+                @for (tech of proj.stack; track tech) {
+                  <span>{{ tech }}</span>
+                }
+              </div>
+              <div class="spot-actions">
+                <button type="button" class="btn-outline-sm" (click)="openProject(proj)">
+                  Expand Modal
+                </button>
+                @if (proj.liveUrl) {
+                  <a [href]="proj.liveUrl" target="_blank" rel="noopener" class="btn-ink-sm">
+                    Live Demo ↗
+                  </a>
+                }
+                @if (proj.githubUrl) {
+                  <a [href]="proj.githubUrl" target="_blank" rel="noopener" class="btn-outline-sm">
+                    GitHub ↗
+                  </a>
+                }
+              </div>
+            </div>
+          </article>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- 03. Technical Capabilities Matrix -->
+  <section id="arsenal" class="editorial-section">
+    <div class="container">
+      <div class="sec-head">
+        <span class="sec-num">03</span>
+        <div>
+          <span class="sec-kicker">TECHNICAL CAPABILITIES</span>
+          <h2>Core Security &amp; Engineering Stack</h2>
+        </div>
+      </div>
+
+      <div class="capability-rows">
+        @for (cat of data.skills; track cat.id) {
+          <div class="cap-row">
+            <div class="cap-left">
+              <span class="cap-code">{{ cat.code }}</span>
+              <h3>{{ cat.title }}</h3>
+              <p>{{ cat.description }}</p>
+            </div>
+            <div class="cap-right">
+              @for (tool of cat.tools; track tool.name) {
+                <span class="cap-chip" [class.cap-core]="tool.level === 'Core'">
+                  {{ tool.name }}
+                </span>
+              }
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- 04. Certifications, CTFs & Education (Credentials First) -->
+  <section id="dossier" class="editorial-section">
+    <div class="container">
+      <div class="sec-head">
+        <span class="sec-num">04</span>
+        <div>
+          <span class="sec-kicker">CREDENTIALS &amp; BACKGROUND</span>
+          <h2>Certifications, CTFs &amp; Education</h2>
+        </div>
+      </div>
+
+      <div class="dossier-split">
+        <div class="cert-grid" id="certs">
+          @for (cert of data.certifications; track cert.name) {
+            <div class="cert-tile">
+              <span class="cert-issuer">{{ cert.issuer }}</span>
+              <h4>{{ cert.name }}</h4>
+              <span class="cert-tag">Verified · {{ cert.date }}</span>
+            </div>
+          }
+        </div>
+
+        <div class="edu-column">
+          @for (item of data.experience; track item.role) {
+            <div class="edu-entry">
+              <div class="edu-meta">
+                <span class="edu-type">{{ item.type }}</span>
+                <span class="edu-period">{{ item.period }}</span>
+              </div>
+              <h3>{{ item.role }}</h3>
+              <span class="edu-org">{{ item.organization }}</span>
+              <ul>
+                @for (hl of item.highlights; track hl) {
+                  <li>{{ hl }}</li>
+                }
+              </ul>
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05. Contact -->
+  <section id="contact" class="editorial-section no-border">
+    <div class="container">
+      <div class="contact-split">
+        <div class="contact-dark-card">
+          <span class="contact-kicker">05 // CONTACT</span>
+          <h2>Let's work together.</h2>
+          <p>
+            Open to 2027 Cybersecurity, NOC Engineering, and Cloud Security
+            internships or full-time opportunities.
+          </p>
+
+          <div class="direct-lines">
+            <div>
+              <span>EMAIL</span>
+              <a [href]="'mailto:' + data.profile.email">{{ data.profile.email }}</a>
+            </div>
+            <div>
+              <span>MOBILE</span>
+              <a [href]="'tel:' + data.profile.phone">{{ data.profile.phone }}</a>
+            </div>
+            <div>
+              <span>WHATSAPP</span>
+              <a [href]="data.profile.whatsapp" target="_blank" rel="noopener">Chat on WhatsApp ↗</a>
+            </div>
+            <div>
+              <span>PROFILES</span>
+              <div class="dark-links">
+                <a [href]="data.profile.socials.linkedin" target="_blank" rel="noopener">LinkedIn ↗</a>
+                <a [href]="data.profile.socials.github" target="_blank" rel="noopener">GitHub ↗</a>
+                <a [href]="data.profile.socials.tryhackme" target="_blank" rel="noopener">TryHackMe ↗</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <form class="contact-clean-form" (ngSubmit)="submitContact()">
+          <div class="clean-row">
+            <label>
+              <span>Your Name</span>
+              <input type="text" name="name" [(ngModel)]="contactForm.name" required placeholder="Jane Doe" />
+            </label>
+            <label>
+              <span>Email Address</span>
+              <input type="email" name="email" [(ngModel)]="contactForm.email" required placeholder="jane@company.com" />
+            </label>
+          </div>
+
+          <label>
+            <span>Subject</span>
+            <input type="text" name="subject" [(ngModel)]="contactForm.subject" placeholder="NOC / Cybersecurity Role" />
+          </label>
+
+          <label>
+            <span>Message</span>
+            <textarea name="message" rows="4" [(ngModel)]="contactForm.message" required placeholder="Write your message..."></textarea>
+          </label>
+
+          <button type="submit" class="btn-ink">Send Message →</button>
+
+          @if (messageSent()) {
+            <div class="sent-banner">
+              Message queued! Connect a backend or Formspree endpoint to receive live submissions.
+            </div>
+          }
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer class="editorial-footer">
+    <div class="container footer-inner">
+      <span>© 2026 {{ data.profile.name }}</span>
+      <span>Bangalore, India · Built with Angular</span>
+    </div>
+  </footer>
+</main>
+
+<app-project-modal
+  [project]="selectedProject()"
+  (close)="closeProject()"
+/>
