@@ -37,8 +37,10 @@
   color: #ffffff;
   display: grid;
   place-items: center;
-  font-family: var(--font-serif);
-  font-size: 1.15rem;
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 0.95rem;
+  letter-spacing: -0.02em;
 }
 
 .brand-name {
@@ -90,10 +92,39 @@
   font-size: 1.05rem;
 }
 
-/* First Page: Name, Role & Terminal */
+/* First Page: Name, Role, Portrait & Terminal */
 .hero-section {
-  padding: 56px 0 64px;
+  padding: 52px 0 64px;
   border-bottom: 1px solid var(--border-light);
+}
+
+.hero-top-grid {
+  display: grid;
+  grid-template-columns: 1fr 240px;
+  gap: 36px;
+  align-items: center;
+  margin-bottom: 32px;
+}
+
+.hero-portrait-card {
+  width: 240px;
+  height: 278px;
+  border-radius: 16px;
+  background: #ffffff;
+  border: 1px solid var(--border-light);
+  box-shadow: 0 18px 40px rgba(24, 24, 27, 0.08);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-portrait-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
 }
 
 .hero-badge {
@@ -119,24 +150,25 @@
 }
 
 .hero-name {
-  font-family: var(--font-serif);
-  font-weight: 400;
-  font-size: clamp(3.2rem, 7vw, 5.4rem);
-  line-height: 0.98;
+  font-family: var(--font-sans);
+  font-weight: 800;
+  font-size: clamp(2.8rem, 6vw, 4.6rem);
+  line-height: 1.04;
+  letter-spacing: -0.035em;
   color: var(--ink-primary);
   margin-bottom: 14px;
 }
 
 .hero-role {
-  font-size: clamp(1.1rem, 2vw, 1.4rem);
+  font-size: clamp(1.1rem, 2vw, 1.35rem);
   color: var(--ink-secondary);
   margin-bottom: 18px;
 }
 
 .hero-role em {
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-size: 1.18em;
+  font-family: var(--font-sans);
+  font-style: normal;
+  font-weight: 600;
   color: var(--accent-indigo);
 }
 
@@ -166,7 +198,6 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 12px;
-  margin-bottom: 34px;
 }
 
 .btn-ink {
@@ -275,9 +306,10 @@
 }
 
 .sec-num {
-  font-family: var(--font-serif);
-  font-size: 2.6rem;
-  line-height: 0.9;
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 2rem;
+  line-height: 1;
   color: var(--accent-indigo);
 }
 
@@ -362,9 +394,11 @@
 }
 
 .metric-num {
-  font-family: var(--font-serif);
-  font-size: 2.15rem;
-  line-height: 1;
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 1.95rem;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
   color: var(--ink-primary);
 }
 
@@ -802,9 +836,10 @@
 }
 
 .contact-dark-card h2 {
-  font-family: var(--font-serif);
-  font-weight: 400;
-  font-size: 2.3rem;
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 2rem;
+  letter-spacing: -0.03em;
 }
 
 .contact-dark-card p {
@@ -909,10 +944,15 @@
 }
 
 @media (max-width: 960px) {
+  .hero-top-grid,
   .spotlight-layout,
   .dossier-split,
   .contact-split {
     grid-template-columns: 1fr;
+  }
+
+  .hero-portrait-card {
+    margin: 0 auto;
   }
 
   .hero-socials {

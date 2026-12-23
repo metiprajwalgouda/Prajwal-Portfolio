@@ -29,31 +29,43 @@
 </header>
 
 <main id="top" class="page-main">
-  <!-- First Page: Name, Role & Interactive Terminal -->
+  <!-- First Page: Name, Role, Portrait & Interactive Terminal -->
   <section class="hero-section">
     <div class="container">
-      <div class="hero-badge">
-        <span class="status-dot"></span>
-        <span>{{ data.profile.availability }}</span>
-      </div>
+      <div class="hero-top-grid">
+        <div class="hero-intro">
+          <div class="hero-badge">
+            <span class="status-dot"></span>
+            <span>{{ data.profile.availability }}</span>
+          </div>
 
-      <h1 class="hero-name">{{ data.profile.name }}</h1>
-      <p class="hero-role">
-        Final-Year B.Tech CSE Student · <em>Cybersecurity</em>
-      </p>
+          <h1 class="hero-name">{{ data.profile.name }}</h1>
+          <p class="hero-role">
+            Final-Year B.Tech CSE Student · <em>Cybersecurity</em>
+          </p>
 
-      <div class="role-ticker">
-        <span class="ticker-label">FOCUS //</span>
-        <span class="ticker-val">{{ activeRole() }}</span>
-      </div>
+          <div class="role-ticker">
+            <span class="ticker-label">FOCUS //</span>
+            <span class="ticker-val">{{ activeRole() }}</span>
+          </div>
 
-      <div class="hero-actions">
-        <a href="#operations" class="btn-ink">View Projects →</a>
-        <a href="#about" class="btn-outline">About Me</a>
-        <div class="hero-socials">
-          <a [href]="data.profile.socials.github" target="_blank" rel="noopener">GitHub ↗</a>
-          <a [href]="data.profile.socials.linkedin" target="_blank" rel="noopener">LinkedIn ↗</a>
-          <a [href]="data.profile.socials.tryhackme" target="_blank" rel="noopener">TryHackMe ↗</a>
+          <div class="hero-actions">
+            <a href="#operations" class="btn-ink">View Projects →</a>
+            <a href="#about" class="btn-outline">About Me</a>
+            <div class="hero-socials">
+              <a [href]="data.profile.socials.github" target="_blank" rel="noopener">GitHub ↗</a>
+              <a [href]="data.profile.socials.linkedin" target="_blank" rel="noopener">LinkedIn ↗</a>
+              <a [href]="data.profile.socials.tryhackme" target="_blank" rel="noopener">TryHackMe ↗</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-portrait-card">
+          <img
+            src="profile-photo.jpg"
+            alt="G Prajwal Meti"
+            class="hero-portrait-img"
+          />
         </div>
       </div>
 
